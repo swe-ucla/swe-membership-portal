@@ -1048,18 +1048,15 @@ function UpcomingEvents() {
       <Popup
         isOpen={rsvpPopup.isOpen}
         onClose={closeRsvpPopup}
-        title={rsvpPopup.event?.name}
+        title={`${rsvpPopup.event && rsvpEvents.includes(rsvpPopup.event.id) ? "Update your RSVP to" : "RSVP to"} ${rsvpPopup.event?.name}`}
         className="popup-wide"
       >
         {rsvpPopup.event && (
           <>
-            <h3 className="signin-popup-title">
-              {rsvpEvents.includes(rsvpPopup.event.id) ? "Update your RSVP" : "RSVP"}
-            </h3>
             <p className="rsvp-popup-meta">
               {formatEventDate(rsvpPopup.event.date)}
               {formatEventTimeRange(rsvpPopup.event)
-                ? ` | ${formatEventTimeRange(rsvpPopup.event)}`
+                ? ` · ${formatEventTimeRange(rsvpPopup.event)}`
                 : ""}
               {rsvpPopup.event.location ? ` · ${rsvpPopup.event.location}` : ""}
             </p>

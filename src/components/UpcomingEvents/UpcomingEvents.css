@@ -922,9 +922,9 @@ body.events-page .App {
 
 /* Sign-in popup */
 .rsvp-popup-meta {
-  margin: 0 0 1rem;
+  margin: -0.5rem 0 1rem;
   color: rgba(35, 31, 32, 0.7);
-  text-align: center;
+  text-align: left;
   width: 100%;
 }
 

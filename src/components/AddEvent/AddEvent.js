@@ -847,30 +847,6 @@ function AddEvent() {
         {isEditMode ? "Edit Event" : "Add Event"}
       </h2>
       <form className="add-event-form" onSubmit={handleSubmit}>
-        <div className="rsvp-link-section">
-          <label className="form-label">RSVP link</label>
-          {shareEventId ? (
-            <div className="rsvp-link-controls">
-              <input
-                type="text"
-                className="add-event-input rsvp-link-input"
-                readOnly
-                value={buildRsvpUrl(shareEventId)}
-                onFocus={(e) => e.target.select()}
-              />
-              <button type="button" className="btn btn-secondary" onClick={copyRsvpLink}>
-                Copy link
-              </button>
-            </div>
-          ) : (
-            <p className="questions-hint">
-              Save the event to get a link. It also shows up on Manage Events.
-            </p>
-          )}
-          <p className="questions-hint">
-            Opening the link signs the member in if needed, then stays on Upcoming Events and opens this event’s RSVP popup.
-          </p>
-        </div>
         <div className="form-layout">
           <div className="photo-section">
             <div className="photo-upload-container">
@@ -1327,6 +1303,31 @@ function AddEvent() {
           <button type="submit" className="btn btn-success">
             Save
           </button>
+        </div>
+
+        <div className="rsvp-link-section">
+          <label className="form-label">RSVP link</label>
+          {shareEventId ? (
+            <div className="rsvp-link-controls">
+              <input
+                type="text"
+                className="add-event-input rsvp-link-input"
+                readOnly
+                value={buildRsvpUrl(shareEventId)}
+                onFocus={(e) => e.target.select()}
+              />
+              <button type="button" className="btn btn-secondary" onClick={copyRsvpLink}>
+                Copy link
+              </button>
+            </div>
+          ) : (
+            <p className="questions-hint">
+              Save the event to get a link. It also shows up on Manage Events.
+            </p>
+          )}
+          {/* <p className="questions-hint">
+            Opening the link signs the member in if needed, then stays on Upcoming Events and opens this event’s RSVP popup.
+          </p> */}
         </div>
       </form>
     </div>
